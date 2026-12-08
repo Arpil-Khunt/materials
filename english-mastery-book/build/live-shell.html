@@ -1,0 +1,562 @@
+<title>English Mastery</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Hind+Vadodara:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a two-column reading room — contents rail on the left, one page of the book on the right,
+   set like a printed textbook (navy ink, saffron accents from the print edition). */
+:root {
+  --paper: #fbfcfe;
+  --panel: #f1f4f9;
+  --ink: #1b2331;
+  --muted: #5a6577;
+  --line: #dbe2ec;
+  --navy: #1f3a5f;
+  --link: #24518a;
+  --saffron: #c4621a;
+  --mark: #fde7c8;
+  --hero-a: #142842;
+  --hero-b: #27507d;
+  --hero-ink: #ffffff;
+  --hero-soft: #c9d6e8;
+  --hero-accent: #f4c08a;
+  --c-remember: #2f62a3;
+  --c-gujarati: #c4621a;
+  --c-mistake: #b8382c;
+  --c-tip: #2b7a4b;
+  --c-speak: #6d4fa8;
+  --c-pro: #1b7f80;
+  --c-indian: #a87200;
+  --c-note: #6b7586;
+  --wrong: #b8382c;
+  --right: #2b7a4b;
+  --font-read: "Literata", "Hind Vadodara", Georgia, "Nirmala UI", serif;
+  --font-ui: "Hind Vadodara", "Segoe UI", "Nirmala UI", system-ui, sans-serif;
+  --font-code: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --reading-size: 18px;
+  --topbar-h: 56px;
+  --rail-w: 300px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10161f; --panel: #161f2c; --ink: #e4e9f1; --muted: #9ba7b8; --line: #2a3648;
+    --navy: #a9c3e8; --link: #8db6ec; --saffron: #f0a35e; --mark: #5a3a14;
+    --hero-a: #0c1828; --hero-b: #1d3a5e; --hero-ink: #ffffff; --hero-soft: #b8c7dc; --hero-accent: #f4c08a;
+    --c-remember: #7aa7e0; --c-gujarati: #f0a35e; --c-mistake: #f0857a; --c-tip: #6fcf97;
+    --c-speak: #b49ae6; --c-pro: #5fd0cf; --c-indian: #e8b84e; --c-note: #9ba7b8;
+    --wrong: #f0857a; --right: #6fcf97;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10161f; --panel: #161f2c; --ink: #e4e9f1; --muted: #9ba7b8; --line: #2a3648;
+  --navy: #a9c3e8; --link: #8db6ec; --saffron: #f0a35e; --mark: #5a3a14;
+  --hero-a: #0c1828; --hero-b: #1d3a5e; --hero-ink: #ffffff; --hero-soft: #b8c7dc; --hero-accent: #f4c08a;
+  --c-remember: #7aa7e0; --c-gujarati: #f0a35e; --c-mistake: #f0857a; --c-tip: #6fcf97;
+  --c-speak: #b49ae6; --c-pro: #5fd0cf; --c-indian: #e8b84e; --c-note: #9ba7b8;
+  --wrong: #f0857a; --right: #6fcf97;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 12px); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--paper);
+}
+:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; border-radius: 3px; }
+button { font: inherit; color: inherit; }
+
+/* ---------------------------------------------------------------- top bar */
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  display: flex; align-items: center; gap: 12px;
+  height: var(--topbar-h);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.icon-btn {
+  display: none; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); cursor: pointer;
+}
+.icon-btn svg { width: 20px; height: 20px; }
+.brand { display: flex; align-items: baseline; gap: 10px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand-mark { font-family: var(--font-read); font-size: 20px; color: var(--saffron); }
+.brand-mark span { color: var(--navy); font-family: var(--font-ui); }
+.brand-name { font-family: var(--font-read); font-weight: 700; font-size: 18px; letter-spacing: 0.01em; }
+.search { flex: 1; display: flex; justify-content: flex-end; min-width: 0; }
+.search input {
+  width: 100%; max-width: 380px; min-width: 0;
+  height: 38px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); color: var(--ink); font: inherit;
+}
+.search input::placeholder { color: var(--muted); }
+.size-ctrl { display: flex; gap: 4px; }
+.size-ctrl button {
+  height: 38px; min-width: 40px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); cursor: pointer; font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- frame */
+.frame { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); gap: 40px; }
+.sidebar {
+  position: sticky; top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+  height: calc(100dvh - var(--topbar-h) - env(safe-area-inset-top, 0px));
+  overflow-y: auto; overscroll-behavior: contain;
+  padding-block: 18px 40px; padding-right: 8px;
+  border-right: 1px solid var(--line);
+}
+.toc { display: flex; flex-direction: column; gap: 1px; }
+.toc a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  color: var(--ink); text-decoration: none; line-height: 1.35;
+}
+.toc a:hover { background: var(--panel); }
+.toc a[aria-current="page"] { background: var(--panel); color: var(--saffron); font-weight: 600; box-shadow: inset 3px 0 0 var(--saffron); }
+.toc-part {
+  margin: 18px 10px 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--navy);
+}
+.toc-sub a { padding-left: 26px; font-size: 14px; color: var(--muted); }
+.scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 25; }
+
+.reader { min-width: 0; padding-block: 28px 80px; }
+.page, .results { max-width: 46rem; }
+
+/* ---------------------------------------------------------------- book content */
+.page { font-family: var(--font-read); font-size: var(--reading-size); line-height: 1.7; }
+.page h1, .page h2, .page h3, .page h4 { line-height: 1.25; text-wrap: balance; color: var(--navy); }
+.page h1 { font-size: 1.85em; margin: 0.2em 0 0.8em; padding-bottom: 0.35em; border-bottom: 3px solid var(--saffron); }
+.page h2 { font-size: 1.35em; margin: 2em 0 0.6em; padding-bottom: 0.2em; border-bottom: 1px solid var(--line); }
+.page h3 { font-size: 1.12em; margin: 1.6em 0 0.5em; }
+.page h4 { font-size: 1em; margin: 1.3em 0 0.4em; color: var(--ink); }
+.page h3.exercise { color: var(--saffron); }
+.page a.header { color: inherit; text-decoration: none; }
+.page a { color: var(--link); }
+.page p { margin: 0 0 0.9em; }
+.page ul, .page ol { padding-left: 1.4em; margin: 0 0 1em; }
+.page li { margin-bottom: 0.3em; }
+.page strong { font-weight: 700; }
+.page hr { border: none; border-top: 1px solid var(--line); margin: 2em 0; }
+.page code { font-family: var(--font-code); font-size: 0.86em; background: var(--panel); padding: 0.1em 0.35em; border-radius: 4px; }
+.page pre {
+  font-family: var(--font-code); font-size: 0.8em; line-height: 1.55;
+  background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--navy);
+  border-radius: 6px; padding: 12px 14px; overflow-x: auto; white-space: pre;
+}
+.page pre code { background: none; padding: 0; font-size: inherit; }
+.page blockquote { margin: 1em 0; padding: 0.4em 1em; border-left: 4px solid var(--line); color: var(--muted); }
+.table-scroll { overflow-x: auto; margin: 0.6em 0 1.4em; border: 1px solid var(--line); border-radius: 6px; }
+.page table { border-collapse: collapse; width: 100%; font-family: var(--font-ui); font-size: 0.86em; line-height: 1.45; }
+.page th { text-align: left; background: var(--panel); color: var(--navy); font-weight: 700; padding: 8px 10px; border-bottom: 2px solid var(--line); }
+.page td { padding: 7px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+.page [lang="gu"] { font-family: var(--font-ui); }
+
+.callout {
+  --c: var(--c-note);
+  margin: 1.3em 0; padding: 0.75em 1.1em;
+  border-left: 4px solid var(--c);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+}
+.callout > :first-child { margin-top: 0; }
+.callout > :last-child { margin-bottom: 0; }
+.callout > p:first-child > strong:first-child { color: var(--c); font-family: var(--font-ui); letter-spacing: 0.01em; margin-right: 0.2em; }
+.callout-remember { --c: var(--c-remember); }
+.callout-gujarati { --c: var(--c-gujarati); font-family: var(--font-read); }
+.callout-mistake { --c: var(--c-mistake); }
+.callout-tip { --c: var(--c-tip); }
+.callout-speak { --c: var(--c-speak); }
+.callout-pro { --c: var(--c-pro); }
+.callout-indian { --c: var(--c-indian); }
+.callout-natural { --c: var(--c-remember); }
+.blank { display: inline-block; min-width: 3.2em; height: 1em; border-bottom: 1.5px solid currentColor; vertical-align: -0.15em; }
+.lbl-wrong { color: var(--wrong); font-weight: 700; }
+.lbl-right { color: var(--right); font-weight: 700; }
+
+.on-page {
+  font-family: var(--font-ui); font-size: 14px;
+  border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px 8px; margin: 0 0 2em;
+}
+.on-page p { margin: 0 0 6px; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; }
+.on-page ul { margin: 0; padding-left: 1.1em; columns: 2; column-gap: 28px; }
+.on-page li { break-inside: avoid; margin-bottom: 3px; line-height: 1.4; }
+.on-page a { color: var(--link); text-decoration: none; }
+.on-page a:hover { text-decoration: underline; }
+
+/* welcome page cover */
+.cover-hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(160deg, var(--hero-a) 0%, var(--hero-b) 100%);
+  color: var(--hero-ink); border-radius: 12px; padding: 2em 1.8em 1.7em; margin: 0 0 2em;
+}
+.cover-hero::after {
+  content: ""; position: absolute; right: -70px; top: -70px; width: 220px; height: 220px;
+  border-radius: 50%; border: 22px solid var(--saffron); opacity: 0.85;
+}
+.cover-hero p { margin: 0; position: relative; z-index: 1; }
+.cover-glyphs { font-size: 2.2em; line-height: 1.1; color: var(--hero-accent); }
+.cover-glyphs span { color: var(--hero-ink); margin-left: 0.25em; font-family: var(--font-ui); }
+.cover-title {
+  display: inline-block; margin-top: 0.4em !important; padding-top: 0.3em;
+  border-top: 5px solid var(--saffron);
+  font-size: 2.3em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+}
+.cover-subtitle { font-size: 1.15em; margin-top: 0.2em !important; }
+.cover-tagline { color: var(--hero-soft); margin-top: 0.8em !important; font-family: var(--font-ui); }
+.cover-guj { color: var(--hero-accent); font-family: var(--font-ui); }
+.cover-author { margin-top: 1.3em !important; font-family: var(--font-ui); font-size: 0.75em; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hero-accent); }
+
+/* ---------------------------------------------------------------- pager, search, states */
+.pager { max-width: 46rem; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 3em; }
+.pager a {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px;
+  color: var(--ink); text-decoration: none;
+}
+.pager a:hover { border-color: var(--saffron); }
+.pager .dir { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--saffron); }
+.pager .next { text-align: right; grid-column: 2; }
+.pager .t { overflow-wrap: anywhere; }
+
+.results h2 { font-family: var(--font-read); color: var(--navy); font-size: 1.4em; margin: 0 0 0.3em; }
+.results .count { color: var(--muted); margin: 0 0 1.4em; }
+.results ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.results a {
+  display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px;
+  color: var(--ink); text-decoration: none;
+}
+.results a:hover { border-color: var(--saffron); }
+.results .where { font-size: 13px; color: var(--muted); }
+.results .head { font-weight: 700; color: var(--navy); margin: 2px 0 4px; }
+.results .snip { font-family: var(--font-read); font-size: 15px; line-height: 1.55; }
+.results mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
+.state { color: var(--muted); font-style: italic; }
+.error { border: 1px solid var(--c-mistake); border-radius: 8px; padding: 14px 16px; }
+.error button { margin-top: 8px; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
+
+/* ---------------------------------------------------------------- narrow screens */
+@media (max-width: 960px) {
+  .frame { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .icon-btn { display: inline-flex; }
+  .sidebar {
+    position: fixed; z-index: 30; top: 0; bottom: 0; left: 0;
+    width: min(86vw, 340px); height: auto;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 12px calc(24px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    background: var(--paper); border-right: 1px solid var(--line);
+    transform: translateX(-105%); transition: transform 0.2s ease;
+  }
+  body.drawer-open .sidebar { transform: none; }
+  .brand-name { display: none; }
+}
+@media (max-width: 520px) {
+  :root { --reading-size: 17px; }
+  .size-ctrl button { min-width: 34px; }
+  .on-page ul { columns: 1; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+</style>
+
+<header class="topbar">
+  <button id="menu-btn" class="icon-btn" type="button" aria-label="Book contents" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="#welcome" data-page="welcome"><span class="brand-mark">Aa <span lang="gu">અ</span></span><span class="brand-name">English Mastery</span></a>
+  <form class="search" id="search-form" role="search">
+    <input id="search-input" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off">
+  </form>
+  <div class="size-ctrl">
+    <button id="size-down" type="button" aria-label="Smaller text">A−</button>
+    <button id="size-up" type="button" aria-label="Larger text">A+</button>
+  </div>
+</header>
+
+<div class="frame">
+  <aside id="sidebar" class="sidebar"><nav id="toc" class="toc" aria-label="Book contents"></nav></aside>
+  <div id="scrim" class="scrim" hidden></div>
+  <main class="reader">
+    <article id="page" class="page"><p class="state">Opening the book…</p></article>
+    <section id="results" class="results" hidden aria-live="polite"></section>
+    <nav id="pager" class="pager" aria-label="Page navigation"></nav>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var NAV = /*__NAV__*/null;
+  var ORDER = /*__ORDER__*/null;
+  var INDEX = {};
+  ORDER.forEach(function (p, i) { INDEX[p.id] = i; });
+  var SIZES = [15, 16, 17, 18, 20, 22, 24];
+
+  var $page = document.getElementById("page");
+  var $results = document.getElementById("results");
+  var $pager = document.getElementById("pager");
+  var $toc = document.getElementById("toc");
+  var $search = document.getElementById("search-input");
+  var $scrim = document.getElementById("scrim");
+  var $menu = document.getElementById("menu-btn");
+  var cache = {};
+  var current = null;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } }
+  };
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+
+  // ------------------------------------------------------------ text size
+  function applySize(px) {
+    document.documentElement.style.setProperty("--reading-size", px + "px");
+    store.set("em-size", String(px));
+  }
+  var savedSize = parseInt(store.get("em-size"), 10);
+  if (SIZES.indexOf(savedSize) >= 0) applySize(savedSize);
+  function stepSize(dir) {
+    var now = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--reading-size"), 10) || 18;
+    var i = SIZES.indexOf(now);
+    if (i < 0) i = SIZES.indexOf(18);
+    applySize(SIZES[Math.max(0, Math.min(SIZES.length - 1, i + dir))]);
+  }
+  document.getElementById("size-down").addEventListener("click", function () { stepSize(-1); });
+  document.getElementById("size-up").addEventListener("click", function () { stepSize(1); });
+
+  // ------------------------------------------------------------ drawer (narrow screens)
+  function setDrawer(open) {
+    document.body.classList.toggle("drawer-open", open);
+    $scrim.hidden = !open;
+    $menu.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  $menu.addEventListener("click", function () { setDrawer(!document.body.classList.contains("drawer-open")); });
+  $scrim.addEventListener("click", function () { setDrawer(false); });
+
+  // ------------------------------------------------------------ contents rail
+  function chapterOf(id) {
+    for (var i = 0; i < NAV.length; i++) {
+      var n = NAV[i];
+      if (n.type === "chapter" && (n.id === id || (n.children || []).indexOf(id) >= 0)) return n.id;
+    }
+    return null;
+  }
+  function renderToc() {
+    var open = chapterOf(current);
+    var out = [];
+    NAV.forEach(function (n) {
+      if (n.type === "part") { out.push('<p class="toc-part">' + esc(n.title) + "</p>"); return; }
+      if (n.type === "sub" && n.parent !== open) return;
+      var cur = n.id === current ? ' aria-current="page"' : "";
+      var cls = n.type === "sub" ? ' class="toc-sub"' : "";
+      out.push("<div" + cls + '><a href="#' + n.id + '" data-page="' + n.id + '"' + cur + ">" + esc(n.title) + "</a></div>");
+    });
+    $toc.innerHTML = out.join("");
+    var active = $toc.querySelector('[aria-current="page"]');
+    if (active) {
+      var box = document.getElementById("sidebar");
+      var top = active.offsetTop - box.offsetTop;
+      if (top < box.scrollTop || top > box.scrollTop + box.clientHeight - 60) box.scrollTop = Math.max(0, top - 120);
+    }
+  }
+
+  // ------------------------------------------------------------ pages
+  function renderPager() {
+    var i = INDEX[current], html = "";
+    if (i > 0) {
+      var p = ORDER[i - 1];
+      html += '<a class="prev" href="#' + p.id + '" data-page="' + p.id + '"><span class="dir">Previous</span><span class="t">' + esc(p.title) + "</span></a>";
+    }
+    if (i < ORDER.length - 1) {
+      var n = ORDER[i + 1];
+      html += '<a class="next" href="#' + n.id + '" data-page="' + n.id + '"><span class="dir">Next</span><span class="t">' + esc(n.title) + "</span></a>";
+    }
+    $pager.innerHTML = html;
+  }
+  function enhance() {
+    $page.querySelectorAll("table").forEach(function (t) {
+      if (t.parentElement.classList.contains("table-scroll")) return;
+      var wrap = document.createElement("div");
+      wrap.className = "table-scroll";
+      t.parentNode.insertBefore(wrap, t);
+      wrap.appendChild(t);
+    });
+    $page.querySelectorAll("h3").forEach(function (h) {
+      if (/^Exercise /.test(h.textContent.trim())) h.classList.add("exercise");
+    });
+    var h1 = $page.querySelector("h1");
+    var h2s = $page.querySelectorAll("h2[id]");
+    if (h1 && h2s.length >= 3) {
+      var items = [];
+      h2s.forEach(function (h) { items.push('<li><a href="#' + h.id + '">' + esc(h.textContent.trim()) + "</a></li>"); });
+      h1.insertAdjacentHTML("afterend", '<nav class="on-page" aria-label="On this page"><p>On this page</p><ul>' + items.join("") + "</ul></nav>");
+    }
+  }
+  function scrollToId(id) {
+    var el = id && document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+  function showPageView() {
+    $results.hidden = true;
+    $page.hidden = false;
+    $pager.hidden = false;
+  }
+  function loadPage(id, anchor) {
+    if (!(id in INDEX)) id = "welcome";
+    showPageView();
+    setDrawer(false);
+    var done = function (data) {
+      current = id;
+      $page.innerHTML = data.html;
+      enhance();
+      renderToc();
+      renderPager();
+      store.set("em-last", id);
+      if (location.hash.slice(1) !== id) {
+        try { history.replaceState(null, "", "#" + id); } catch (e) { location.hash = id; }
+      }
+      if (anchor) setTimeout(function () { scrollToId(anchor); }, 30);
+      else window.scrollTo(0, 0);
+    };
+    if (cache[id]) { done(cache[id]); return; }
+    $page.innerHTML = '<p class="state">Loading\u2026</p>';
+    fetch("pages/" + id + ".json")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) { cache[id] = data; done(data); })
+      .catch(function () {
+        $page.innerHTML = '<div class="error"><p>This page could not be loaded. Check your internet connection, then try again.</p><button type="button" id="retry">Try again</button></div>';
+        document.getElementById("retry").addEventListener("click", function () { loadPage(id, anchor); });
+      });
+  }
+
+  // ------------------------------------------------------------ search
+  var searchIndex = null, searchPromise = null, searchTimer = null;
+  function getIndex() {
+    if (searchIndex) return Promise.resolve(searchIndex);
+    if (!searchPromise) {
+      searchPromise = fetch("search.json").then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function (data) {
+        data.sections.forEach(function (s) { s.l = (s[2] + " " + s[3]).toLowerCase(); s.hl = s[2].toLowerCase(); });
+        searchIndex = data;
+        return data;
+      }).catch(function (e) { searchPromise = null; throw e; });
+    }
+    return searchPromise;
+  }
+  function snippet(text, terms) {
+    var low = text.toLowerCase(), at = -1;
+    for (var i = 0; i < terms.length && at < 0; i++) at = low.indexOf(terms[i]);
+    var start = Math.max(0, at - 70), end = Math.min(text.length, start + 220);
+    var s = (start > 0 ? "\u2026" : "") + text.slice(start, end) + (end < text.length ? "\u2026" : "");
+    var safe = esc(s);
+    terms.forEach(function (t) {
+      if (t.length < 2) return;
+      var re = new RegExp("(" + esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+      safe = safe.replace(re, "<mark>$1</mark>");
+    });
+    return safe;
+  }
+  function closeSearch() {
+    if (!$results.hidden) showPageView();
+  }
+  function runSearch(q) {
+    q = q.trim();
+    if (q.length < 2) { closeSearch(); return; }
+    $page.hidden = true;
+    $pager.hidden = true;
+    $results.hidden = false;
+    $results.innerHTML = '<h2>Search</h2><p class="state">Searching the whole book\u2026</p>';
+    getIndex().then(function (idx) {
+      if ($search.value.trim() !== q) return;
+      var terms = q.toLowerCase().split(/\s+/).filter(Boolean), phrase = q.toLowerCase(), hits = [];
+      idx.sections.forEach(function (s) {
+        for (var i = 0; i < terms.length; i++) if (s.l.indexOf(terms[i]) < 0) return;
+        var score = (s.hl.indexOf(phrase) >= 0 ? 20 : 0) + (s.l.indexOf(phrase) >= 0 ? 6 : 0);
+        terms.forEach(function (t) { if (s.hl.indexOf(t) >= 0) score += 3; });
+        hits.push([score, s]);
+      });
+      hits.sort(function (a, b) { return b[0] - a[0]; });
+      var shown = hits.slice(0, 60), out = [];
+      shown.forEach(function (h) {
+        var s = h[1], pg = idx.pages[s[0]];
+        out.push('<li><a href="#' + pg[0] + '" data-page="' + pg[0] + '" data-anchor="' + esc(s[1]) + '">' +
+          '<div class="where">' + esc(pg[1]) + "</div>" +
+          (s[2] !== pg[1] ? '<div class="head">' + esc(s[2]) + "</div>" : "") +
+          '<div class="snip">' + snippet(s[3], terms) + "</div></a></li>");
+      });
+      var count = hits.length === 0 ? "No matches. Try fewer or simpler words."
+        : hits.length > shown.length ? "Showing the best " + shown.length + " of " + hits.length + " matches."
+        : hits.length + (hits.length === 1 ? " match." : " matches.");
+      $results.innerHTML = "<h2>Results for \u201c" + esc(q) + "\u201d</h2><p class=\"count\">" + count + "</p><ol>" + out.join("") + "</ol>";
+      window.scrollTo(0, 0);
+    }).catch(function () {
+      $results.innerHTML = '<h2>Search</h2><p class="error">The search index could not be loaded. Check your internet connection and search again.</p>';
+    });
+  }
+  $search.addEventListener("input", function () {
+    clearTimeout(searchTimer);
+    var q = $search.value;
+    searchTimer = setTimeout(function () { runSearch(q); }, 280);
+  });
+  document.getElementById("search-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    clearTimeout(searchTimer);
+    runSearch($search.value);
+  });
+  $search.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { $search.value = ""; closeSearch(); $search.blur(); }
+  });
+
+  // ------------------------------------------------------------ links and keys
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (a.dataset.page) {
+      e.preventDefault();
+      if (a.closest("#results")) { $search.value = ""; }
+      if (a.dataset.page === current && $results.hidden) { a.dataset.anchor ? scrollToId(a.dataset.anchor) : window.scrollTo(0, 0); setDrawer(false); return; }
+      loadPage(a.dataset.page, a.dataset.anchor);
+      return;
+    }
+    if (a.dataset.missing !== undefined) { e.preventDefault(); return; }
+    var href = a.getAttribute("href") || "";
+    if (href.charAt(0) === "#" && href.length > 1) {
+      e.preventDefault();
+      scrollToId(decodeURIComponent(href.slice(1)));
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "/") { e.preventDefault(); $search.focus(); return; }
+    if (!$results.hidden || current === null) return;
+    var i = INDEX[current];
+    if (e.key === "ArrowLeft" && i > 0) loadPage(ORDER[i - 1].id);
+    if (e.key === "ArrowRight" && i < ORDER.length - 1) loadPage(ORDER[i + 1].id);
+    if (e.key === "Escape") setDrawer(false);
+  });
+  window.addEventListener("hashchange", function () {
+    var id = location.hash.slice(1);
+    if (id && id !== current && id in INDEX) loadPage(id);
+  });
+
+  var start = location.hash.slice(1);
+  if (!(start in INDEX)) start = store.get("em-last");
+  loadPage(start in INDEX ? start : "welcome");
+})();
+</script>

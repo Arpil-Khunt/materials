@@ -1,0 +1,32 @@
+[book]
+title = "English Mastery"
+authors = ["Prepared for Personal Learning"]
+description = "A practical English learning guide for Gujarati-speaking learners: from beginner to confident and professional communicator."
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+no-section-label = true
+additional-css = ["theme/custom.css"]
+additional-js = ["theme/page-toc.js"]
+# When hosting on GitHub Pages at https://<user>.github.io/<repo>/, set this to "/<repo>/"
+# so that the 404 page links work:
+# site-url = "/english-mastery/"
+
+[output.html.search]
+enable = true
+limit-results = 30
+use-boolean-and = true
+
+[output.html.print]
+enable = true
+
+[output.html.fold]
+enable = true
+level = 0

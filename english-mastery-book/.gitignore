@@ -1,0 +1,10 @@
+# build environments and tools
+build/.venv/
+build/.chrome-profile/
+build/out/
+build/tools/
+build/validation-report.json
+
+# generated mdBook output (rebuilt by `mdbook build mdbook` or the GitHub Pages workflow)
+mdbook/book/
+mdbook/src/downloads/
